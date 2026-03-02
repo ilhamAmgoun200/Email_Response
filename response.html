@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMW Maroc · Demande Envoyée</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #0066B1;
+      --gold: #c9a84c;
+      --dark: #1a1a2e;
+      --white: #ffffff;
+      --off-white: #f8f9fc;
+      --light-gray: #f4f4f4;
+      --text-gray: #666666;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--light-gray);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      width: 100%;
+      background-color: var(--blue);
+      padding: 10px 20px;
+      text-align: center;
+    }
+    .topbar p {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--white);
+      border-top: 4px solid var(--blue);
+      box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+    }
+
+    /* ── HEADER ── */
+    .header {
+      padding: 28px 32px 24px;
+      border-bottom: 1px solid #e8e8e8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--white);
+    }
+    .header-right {
+      text-align: right;
+    }
+    .header-right p:first-child {
+      font-size: 8px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .header-right p:last-child {
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    /* ── BMW LOGO SVG ── */
+    .bmw-logo { display: block; }
+
+    /* ── SUCCESS SECTION ── */
+    .success-section {
+      padding: 52px 40px 44px;
+      text-align: center;
+      background: var(--off-white);
+      position: relative;
+      overflow: hidden;
+    }
+    .success-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 5px; height: 100%;
+      background: var(--blue);
+    }
+
+    /* checkmark circle */
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      position: relative;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .check-circle::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,102,177,0.25);
+      animation: ripple 2s ease infinite;
+    }
+    @keyframes popIn {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes ripple {
+      0%   { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .check-circle svg {
+      width: 30px; height: 30px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--white);
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      padding: 5px 14px;
+      margin-bottom: 18px;
+      animation: fadeUp 0.4s 0.2s ease both;
+    }
+
+    .model-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+      color: var(--blue);
+      font-style: italic;
+      margin-bottom: 12px;
+      animation: fadeUp 0.4s 0.3s ease both;
+    }
+
+    .success-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px;
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.0;
+      letter-spacing: -0.5px;
+      margin-bottom: 20px;
+      animation: fadeUp 0.4s 0.35s ease both;
+    }
+
+    /* gold divider */
+    .gold-divider {
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      margin: 0 auto 22px;
+      animation: expandWidth 0.5s 0.5s ease both;
+    }
+    @keyframes expandWidth {
+      from { width: 0; }
+      to { width: 50px; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .success-text {
+      font-size: 13px;
+      line-height: 1.9;
+      color: var(--text-gray);
+      max-width: 400px;
+      margin: 0 auto 28px;
+      animation: fadeUp 0.4s 0.45s ease both;
+    }
+
+    /* ── ADVISOR CARD ── */
+    .advisor-card {
+      background: var(--white);
+      border: 1px solid #e8e8e8;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 22px;
+      text-align: left;
+      animation: fadeUp 0.4s 0.55s ease both;
+    }
+    .advisor-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .advisor-info { flex: 1; }
+    .advisor-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .advisor-role {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+    }
+    .advisor-eta {
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* ── ETA BLOCK ── */
+    .eta-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,102,177,0.06);
+      border: 1px solid rgba(0,102,177,0.15);
+      padding: 12px 20px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+      animation: fadeUp 0.4s 0.65s ease both;
+    }
+    .eta-block span {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--blue);
+      animation: pulse 1.5s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.4; transform: scale(0.7); }
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: var(--blue);
+    }
+    .stat-item {
+      padding: 18px 12px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+    .stat-val.gold { color: var(--gold); }
+    .stat-lbl {
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── NEXT STEPS ── */
+    .next-section {
+      padding: 36px 32px;
+      background: var(--white);
+    }
+    .section-eyebrow {
+      font-size: 8px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 24px;
+      line-height: 1.2;
+    }
+    .section-title em { font-style: italic; color: var(--blue); }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+      padding: 16px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      color: var(--blue);
+      flex-shrink: 0;
+    }
+    .step-content {}
+    .step-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .step-desc {
+      font-size: 12px;
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+
+    /* ── CTA ── */
+    .cta-block {
+      margin: 24px 0 0;
+      background: var(--dark);
+      border-left: 4px solid var(--gold);
+      padding: 28px 26px;
+    }
+    .cta-label {
+      font-size: 8px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 10px;
+    }
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 300;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .cta-title em { font-style: italic; }
+    .cta-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--white);
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .cta-btn:hover { background: var(--gold); color: var(--white); }
+
+    /* ── MODEL QUICK LINKS ── */
+    .model-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 24px 32px;
+      background: var(--off-white);
+      border-top: 1px solid #e8e8e8;
+    }
+    .model-link {
+      display: block;
+      text-decoration: none;
+      background: var(--white);
+      border: 1px solid #e0e0e0;
+      border-bottom: 3px solid var(--blue);
+      padding: 16px 10px;
+      text-align: center;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .model-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    }
+    .model-link:nth-child(2) { border-bottom-color: var(--gold); }
+    .model-link-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+    .model-link-cta {
+      font-size: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--blue);
+      font-weight: 600;
+    }
+    .model-link:nth-child(2) .model-link-cta { color: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 4px solid var(--gold);
+      padding: 28px 20px 22px;
+      text-align: center;
+    }
+    footer .footer-logo { margin-bottom: 12px; }
+    footer .footer-brand {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 6px;
+    }
+    footer .footer-legal {
+      font-size: 10px;
+      color: rgba(255,255,255,0.25);
+      line-height: 1.6;
+    }
+    footer .footer-links {
+      margin-top: 12px;
+      font-size: 10px;
+    }
+    footer .footer-links a {
+      color: rgba(255,255,255,0.45);
+      text-decoration: underline;
+      margin: 0 8px;
+    }
+
+    @media (max-width: 480px) {
+      .success-title { font-size: 30px; }
+      .header { padding: 20px; }
+      .success-section { padding: 36px 20px 32px; }
+      .next-section { padding: 28px 20px; }
+      .model-links { padding: 16px 20px; }
+      .advisor-card { flex-wrap: wrap; }
+      .advisor-eta { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <p>BMW MAROC &nbsp;·&nbsp; Programme Renouvellement Clients X1 &nbsp;·&nbsp; Offre Exclusive 2026</p>
+  </div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+      <svg class="bmw-logo" width="58" height="58" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="47" fill="none" stroke="#cccccc" stroke-width="1.5"/>
+        <path d="M50 13 A37 37 0 0 1 87 50 L50 50 Z" fill="#0066B1"/>
+        <path d="M87 50 A37 37 0 0 1 50 87 L50 50 Z" fill="#ffffff"/>
+        <path d="M50 87 A37 37 0 0 1 13 50 L50 50 Z" fill="#0066B1"/>
+        <path d="M13 50 A37 37 0 0 1 50 13 L50 50 Z" fill="#ffffff"/>
+        <circle cx="50" cy="50" r="37" fill="none" stroke="#cccccc" stroke-width="1.5"/>
+        <text x="50" y="54" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#1a1a1a" text-anchor="middle" letter-spacing="1">BMW</text>
+      </svg>
+      <div class="header-right">
+        <p>Programme Renouvellement</p>
+        <p>Clients Fidèles X1 · Offre Exclusive 2026</p>
+      </div>
+    </div>
+
+    <!-- SUCCESS SECTION -->
+    <div class="success-section">
+      <div class="check-circle">
+        <svg viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 15.5L12 21.5L24 9" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="badge">Demande Confirmée</div>
+
+
+      <h1 class="success-title">Demande envoyée<br>avec succès</h1>
+
+      <div class="gold-divider"></div>
+
+      <p class="success-text">
+        Merci pour votre intérêt pour BMW. Votre demande a été bien prise en charge.<br>
+        Un conseiller commercial vous contactera dans les plus brefs délais pour vous accompagner dans le choix de votre véhicule.
+      </p>
+
+      <div class="advisor-card">
+        <div class="advisor-avatar">👤</div>
+        <div class="advisor-info">
+          <div class="advisor-name">Votre Conseiller BMW Privilège</div>
+          <div class="advisor-role">Programme Renouvellement · Clients Fidèles X1</div>
+        </div>
+        <div class="advisor-eta">Réponse 24–48h</div>
+      </div>
+
+      <div class="eta-block">
+        <span></span>
+        Délai de réponse estimé : 24 – 48h ouvrées
+      </div>
+    </div>
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-item">
+        <div class="stat-val">✓</div>
+        <div class="stat-lbl">Reçue</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val gold">X</div>
+        <div class="stat-lbl">Client Privilège</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">48h</div>
+        <div class="stat-lbl">Réponse garantie</div>
+      </div>
+    </div>
+
+    
+   
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <svg width="38" height="38" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="opacity:0.45;">
+          <circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          <path d="M50 13 A37 37 0 0 1 87 50 L50 50 Z" fill="#0066B1" opacity="0.8"/>
+          <path d="M87 50 A37 37 0 0 1 50 87 L50 50 Z" fill="#ffffff" opacity="0.8"/>
+          <path d="M50 87 A37 37 0 0 1 13 50 L50 50 Z" fill="#0066B1" opacity="0.8"/>
+          <path d="M13 50 A37 37 0 0 1 50 13 L50 50 Z" fill="#ffffff" opacity="0.8"/>
+          <circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <p class="footer-brand">BMW MAROC · Avant-Vente Renouvellement · Programme Clients Fidèles</p>
+      <p class="footer-legal">© 2026 BMW Group · Tous droits réservés</p>
+      <div class="footer-links">
+        <a href="#">Gérer mes préférences</a>
+        <a href="#">Se désabonner</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>
